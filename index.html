@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ title }}</title>
+</head>
+<body>
+    <h1>{{ title }}</h1>
+    <p>Bem-vindo(a), {{ user }}!</p>
+    <script type="module">
+    import init, { validate_task } from '/wasm_validation/pkg/wasm_validation.js';
+    async function run() {
+        await init();
+        console.log(validate_task("My Task")); // true
+        console.log(validate_task("")); // false
+    }
+    run();
+</script>
+</body>
+</html>
